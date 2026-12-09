@@ -1,15 +1,31 @@
 .loginPage {
     display: flex;
-    justify-content: center;
+    width: 100%;
+    /* justify-content: center; */
 }
 
-header {
+.loginPage-header {
     gap: 6px;
     display: flex;
     align-items: center;
 }
 
-main {
+Icon {
+    color: #fff;
+    padding: 10px 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    background-color: var(--primary-40);
+}
+
+.loginPage-header span {
+    height: 32px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.loginPage-main {
     gap: 110px;
     display: flex;
     max-width: 50%;
@@ -20,12 +36,12 @@ main {
     background-color: #fff;
 }
 
-aside {
+.loginPage-side {
     flex: 1;
     max-width: 50%;
 }
 
-aside img {
+.loginPage-aside img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -42,7 +58,7 @@ aside img {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 40px;
+    padding: 64px;
 }
 
 .banner-overlay:after {
@@ -54,27 +70,12 @@ aside img {
     background: linear-gradient(180deg,
             rgba(6, 78, 59, 0.55) 0%,
             /* Xanh lá đậm trong suốt 55% ở đỉnh */
-            rgba(6, 78, 59, 0.75) 70%,
+            rgba(6, 78, 59, 0.75) 60%,
             /* Đậm dần ở giữa */
             rgba(15, 23, 42, 0.90) 100%)
 }
 
-icon {
-    color: #fff;
-    padding: 10px 12px;
-    font-size: 18px;
-    border-radius: 8px;
-    background-color: var(--primary-40);
-}
-
-header span {
-    height: 32px;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 32px;
-}
-
-section {
+.loginPage-main__section {
     display: flex;
     padding: 32px;
     max-width: 100%;
@@ -83,14 +84,14 @@ section {
     align-items: flex-start;
 }
 
-section h1 {
+.loginPage-main__section h1 {
     margin: 6px 0;
     font-size: 32px;
     font-weight: 600;
     line-height: 36px;
 }
 
-section p {
+.loginPage-main__section p {
     margin: 6px 0 16px 0;
     font-size: 18px;
     opacity: 0.6;
@@ -148,7 +149,7 @@ form label {
     font-size: 16px;
     padding: 6px 8px;
     opacity: 0.6;
-    
+
 }
 
 .inputBlockPassword,
@@ -159,7 +160,7 @@ form label {
     margin: 4px 0 12px 0;
     border-radius: 6px;
     border: 1px solid rgba(240, 241, 243, 1);
-    
+
 }
 
 .inputBlockAcountId:focus-within,
@@ -234,19 +235,19 @@ div line {
 
 .btn-login {
     width: 100%;
-    padding: 8px 10px;
+    padding: 12px 10px;
     border-radius: 6px;
     border: none;
     outline: none;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: #fff;
     background-color: var(--primary-40);
 }
 
 .btn-login:hover {
-    opacity: 0.8;
+    opacity: 0.6;
 }
 
 div line {
@@ -316,7 +317,11 @@ div line {
     text-decoration: none;
 }
 
-.banner-overlay section {
+.loginPage-aside {
+    flex: 1;
+}
+
+.banner-overlay .loginPage-aside__section {
     z-index: 3;
     gap: 16px;
     display: flex;
@@ -327,7 +332,7 @@ div line {
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.banner-overlay section>span {
+.banner-overlay .loginPage-aside__section>span {
     color: #fff;
     font-size: 24px;
     font-weight: 600;
@@ -376,4 +381,26 @@ div line {
 
 .rating-item span:last-child {
     opacity: 0.6;
+}
+
+/* XỬ LÝ VALIDATE */
+/* Đổi viền ô nhập liệu sang màu đỏ khi có lỗi */
+.inputBlockAcountId.input-error,
+.inputBlockPassword.input-error {
+    border-color: var(--error);
+    /* #DC2626 */
+    background-color: #FFFBFB;
+}
+
+/* Dòng chữ báo lỗi bên dưới ô input */
+.error-text {
+    color: var(--error);
+    /* #DC2626 */
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    margin: 4px 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }

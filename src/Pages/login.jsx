@@ -70,7 +70,7 @@ function LoginPage() {
                     <span>{CONFIG_APP.NAME}</span>
                 </div>
                 <section className="loginPage-main__section mt-10">
-                    <h1>Chào mừng trở lại</h1>
+                    <h1 className='display-lg'>Chào mừng trở lại</h1>
                     <p>Đăng nhập để quản lý lịch đặt sân của bạn</p>
                     <div className="buttonGroup">
                         <button onClick={() => { setSelectedButton("buttonSelected") }}
